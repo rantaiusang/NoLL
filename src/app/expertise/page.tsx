@@ -1,3 +1,4 @@
+
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/layout/Section";
 import { ContactCta } from "@/components/sections/ContactCta";
@@ -9,42 +10,81 @@ import type { CapabilityLevel } from "@/types/content";
 
 export const metadata = pageMetadata({
   title: "Expertise",
-  description: "Eight technology domains, each with an honest capability label: working with, studying or exploring.",
+  description:
+    "Explore NoL's technology domains across practical digital engineering, quantum computing and emerging technology exploration.",
   path: "/expertise",
 });
 
-const legend: Array<{ level: CapabilityLevel; meaning: string }> = [
-  { level: "Working With", meaning: "Used in real work that can be shown." },
-  { level: "Studying", meaning: "Actively learning the foundations and practising." },
-  { level: "Exploring", meaning: "Early reading and small experiments." },
+const legend: Array<{
+  level: CapabilityLevel;
+  meaning: string;
+}> = [
+  {
+    level: "Working With",
+    meaning:
+      "Technology used in actual projects or practical work that can be demonstrated.",
+  },
+  {
+    level: "Studying",
+    meaning:
+      "Actively learning the foundations and developing practical understanding through study and practice.",
+  },
+  {
+    level: "Exploring",
+    meaning:
+      "Investigating concepts, technical foundations and potential applications through reading and early experiments.",
+  },
 ];
 
 export default function ExpertisePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Expertise"
-        title="Capabilities, labelled honestly"
-        intro="These are areas of work and study. None of the labels claims mastery."
+        eyebrow="Technology & Capabilities"
+        title="Understanding technology. Building capability."
+        intro="NoL explores advanced technologies while developing practical digital engineering capabilities. Each domain is labelled according to its actual stage of work, learning or exploration."
       />
-      <section aria-label="What the labels mean" className="border-t border-line">
-        <dl className="mx-auto grid max-w-[1296px] gap-5 px-4 py-8 md:grid-cols-3 md:px-8 lg:px-12">
+
+      {/* Capability level guide */}
+      <section
+        aria-label="Capability level definitions"
+        className="border-t border-line"
+      >
+        <div className="mx-auto grid max-w-[1296px] gap-5 px-4 py-8 md:grid-cols-3 md:px-8 lg:px-12">
           {legend.map((item) => (
             <div key={item.level}>
-              <dt><StatusBadge label={item.level} /></dt>
-              <dd className="mt-2 text-sm text-secondary">{item.meaning}</dd>
+              <h2>
+                <StatusBadge label={item.level} />
+              </h2>
+
+              <p className="mt-3 text-sm leading-6 text-secondary">
+                {item.meaning}
+              </p>
             </div>
           ))}
-        </dl>
+        </div>
       </section>
-      <section className="border-t border-line pb-16">
+
+      {/* Technology domains */}
+      <section
+        aria-label="Technology domains"
+        className="border-t border-line pb-16"
+      >
         <div className="mx-auto max-w-[1296px] px-4 md:px-8 lg:px-12">
           <DomainIndex detailed />
         </div>
       </section>
-      <Section eyebrow="Roadmap" title="Where this is heading" tone="surface">
+
+      {/* Development roadmap */}
+      <Section
+        eyebrow="Roadmap"
+        title="Where this is heading"
+        intro="A long-term direction connecting technical foundations, practical engineering and advanced technology exploration."
+        tone="surface"
+      >
         <Roadmap />
       </Section>
+
       <ContactCta />
     </>
   );
