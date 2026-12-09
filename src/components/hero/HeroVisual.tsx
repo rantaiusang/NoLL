@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+
 import { HybridCoreFallback } from "@/components/hero/HybridCoreFallback";
 import { useDeviceProfile } from "@/lib/useDeviceProfile";
 import { cn } from "@/lib/utils";
@@ -48,7 +49,9 @@ export function HeroVisual() {
 
   // Delay 3D loading to prioritize initial page rendering.
   useEffect(() => {
-    const timer = window.setTimeout(() => setIdle(true), 250);
+    const timer = window.setTimeout(() => {
+      setIdle(true);
+    }, 250);
 
     return () => window.clearTimeout(timer);
   }, []);
@@ -60,7 +63,9 @@ export function HeroVisual() {
     if (!element) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+      },
       { threshold: 0.05 }
     );
 
@@ -77,10 +82,9 @@ export function HeroVisual() {
   return (
     <div
       ref={container}
-      className={cn(
-        "relative mx-auto aspect-square w-full max-w-[34rem]"
-      )}
+      className="relative mx-auto aspect-square w-full max-w-[34rem]"
     >
+      {/* Static fallback */}
       <div
         className={cn(
           "absolute inset-0 p-4 transition-opacity duration-700",
@@ -90,6 +94,7 @@ export function HeroVisual() {
         <HybridCoreFallback />
       </div>
 
+      {/* Automatic 3D animation */}
       {use3d && (
         <div
           className={cn(
@@ -108,9 +113,10 @@ export function HeroVisual() {
         </div>
       )}
 
+      {/* Loading indicator */}
       {use3d && !ready && (
         <div
-          aria-hidden
+          aria-hidden="true"
           className="absolute bottom-3 left-1/2 h-0.5 w-24 -translate-x-1/2 overflow-hidden bg-line"
         >
           <div className="loading-bar h-full w-1/3 bg-cyan" />
