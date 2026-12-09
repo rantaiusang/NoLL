@@ -1,19 +1,75 @@
-/** EDIT ME: rewrite these in your own words. */
+
+/**
+ * NoL — Future Technology Studio
+ * About, philosophy, vision and working principles.
+ *
+ * Keep every statement accurate and grounded in actual work.
+ */
+
 export const about = {
   philosophy: [
-    "Understand the foundations before relying on the abstraction.",
-    "Treat security as a property of the design, not a feature added at the end.",
-    "Let working code and written notes carry the claims.",
+    "Explore tomorrow's technologies with curiosity, discipline and critical thinking.",
+    "Understand the foundations before relying on advanced abstractions.",
+    "Build useful solutions today while preparing for the technologies of tomorrow.",
+    "Let real projects, working code and documented experiments speak louder than claims.",
   ],
+
   journey:
-    "This is an independent learning path. It moves from computer science and software foundations, through engineering and security practice, toward research in cryptography and quantum-era computing. Progress is recorded in the Learning in Public log.",
+    "NoL is an independent technology initiative shaped by continuous learning, experimentation and practical development. Its exploration includes quantum computing, artificial intelligence, cryptography and emerging systems. Alongside this exploration, NoL develops websites, digital platforms and practical software projects. Every stage of progress is presented honestly: what is being explored is not presented as expertise, and what is being developed is not presented as finished.",
+
   vision:
-    "Over the long term, NoL aims to grow from a personal body of work into an independent technology business offering services and products it can actually stand behind.",
+    "To grow into an independent technology studio that explores advanced and emerging technologies with depth, while transforming knowledge and practical experience into meaningful digital products, platforms and solutions.",
+
+  mission: [
+    "Explore quantum computing, advanced computing, artificial intelligence and cryptography through continuous study and experimentation.",
+    "Develop practical websites, software and digital platforms that address real-world needs.",
+    "Connect technological exploration with responsible and useful engineering practices.",
+    "Document experiments, development processes, challenges and lessons learned.",
+    "Provide digital services and technical collaboration within proven capabilities.",
+  ],
+
+  approach: [
+    {
+      title: "Exploring",
+      text: "Studying a technology through its foundations, concepts, research and technical possibilities.",
+    },
+    {
+      title: "Experimenting",
+      text: "Testing ideas through small, focused and reproducible technical experiments.",
+    },
+    {
+      title: "Building",
+      text: "Developing an active project, prototype or implementation that is still in progress.",
+    },
+    {
+      title: "Applied",
+      text: "Using a technology in an actual project with demonstrable implementation.",
+    },
+  ],
+
+  bridge:
+    "The future and the present should not exist in separate worlds. Exploring quantum computing, AI and emerging systems creates new perspectives on technology, while building practical digital products develops the engineering discipline needed to turn ideas into useful applications. NoL brings these two directions together through continuous exploration and hands-on development.",
+
   principles: [
-    { title: "Honest labels", text: "What is existing, in progress, experimental or only planned is always stated." },
-    { title: "Evidence first", text: "No capability is claimed without work that shows it." },
-    { title: "Document the work", text: "Notes, mistakes and lessons are part of the output." },
-    { title: "Security by default", text: "Collect little, expose less and never fake a security guarantee." },
-    { title: "Long horizon", text: "Choose depth and consistency over speed and trend." },
+    {
+      title: "Honest Progress",
+      text: "Clearly distinguish between what is being explored, tested, developed and already applied.",
+    },
+    {
+      title: "Evidence Over Claims",
+      text: "Technical credibility should come from demonstrable work, documented results and transparent limitations.",
+    },
+    {
+      title: "Continuous Learning",
+      text: "Treat research, experimentation, mistakes and technical documentation as part of the development process.",
+    },
+    {
+      title: "Responsible Engineering",
+      text: "Consider security, privacy, reliability and long-term maintainability in every practical implementation.",
+    },
+    {
+      title: "Long-Term Thinking",
+      text: "Prioritize deep understanding and consistent progress over temporary trends and superficial achievements.",
+    },
   ],
 };
