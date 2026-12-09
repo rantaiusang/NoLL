@@ -1,97 +1,162 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Logo } from "@/components/ui/Logo";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import { Container } from "@/components/layout/Section";
+import { Logo } from "@/components/ui/Logo";
 import { navigation } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  // The menu remembers which page it was opened on, so navigating closes it.
+
   const [openedOn, setOpenedOn] = useState<string | null>(null);
+
   const open = openedOn === pathname;
+
   const headerRef = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    document.body.style.overflow = "hidden";
+
+    const previousOverflow = document.body.style.overflow;
+
     const main = document.querySelector("main");
     const footer = document.querySelector("footer");
+
+    document.body.style.overflow = "hidden";
+
     main?.setAttribute("inert", "");
     footer?.setAttribute("inert", "");
 
-    const onKey = (event: KeyboardEvent) => {
+    // Move focus into the mobile navigation.
+    const firstLink =
+      headerRef.current?.querySelector<HTMLAnchorElement>(
+        "#mobile-menu a[href]"
+      );
+
+    firstLink?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpenedOn(null);
         buttonRef.current?.focus();
         return;
       }
-      if (event.key !== "Tab" || !headerRef.current) return;
-      const items = Array.from(headerRef.current.querySelectorAll<HTMLElement>("a[href], button")).filter(
-        (el) => el.offsetParent !== null,
-      );
+
+      if (event.key !== "Tab" || !headerRef.current) {
+        return;
+      }
+
+      const items = Array.from(
+        headerRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), #mobile-menu a[href]'
+        )
+      ).filter((element) => element.offsetParent !== null);
+
+      if (items.length === 0) return;
+
       const first = items[0];
       const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
+
+      if (
+        event.shiftKey &&
+        document.activeElement === first
+      ) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === last
+      ) {
         event.preventDefault();
         first.focus();
       }
     };
 
     const wide = window.matchMedia("(min-width: 1024px)");
-    const onWide = () => wide.matches && setOpenedOn(null);
 
-    document.addEventListener("keydown", onKey);
+    const onWide = () => {
+      if (wide.matches) {
+        setOpenedOn(null);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
     wide.addEventListener("change", onWide);
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
+
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
-      document.removeEventListener("keydown", onKey);
+
+      document.removeEventListener("keydown", onKeyDown);
       wide.removeEventListener("change", onWide);
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    pathname === href ||
+    (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-40 border-b border-line">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 border-b border-line"
+    >
       <div className="glass">
         <Container className="flex h-16 items-center justify-between">
-          <Link href="/" aria-label="NoL home" className="inline-flex min-h-11 items-center" onClick={() => setOpenedOn(null)}>
+          {/* Brand */}
+          <Link
+            href="/"
+            aria-label="NoL home"
+            className="inline-flex min-h-11 items-center"
+            onClick={() => setOpenedOn(null)}
+          >
             <Logo />
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:block">
+          {/* Desktop navigation */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:block"
+          >
             <ul className="flex gap-1">
-              {navigation.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex h-16 items-center px-3 text-sm transition-colors duration-150",
-                      "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-blue after:transition-transform after:duration-200",
-                      isActive(item.href)
-                        ? "text-fg after:scale-x-100"
-                        : "text-secondary after:scale-x-0 hover:text-fg hover:after:scale-x-100",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+              {navigation.map((item) => {
+                const active = isActive(item.href);
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "relative inline-flex h-16 items-center px-3 text-sm transition-colors duration-150",
+                        "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:bg-blue after:transition-transform after:duration-200",
+                        active
+                          ? "text-fg after:scale-x-100"
+                          : "text-secondary after:scale-x-0 hover:text-fg hover:after:scale-x-100"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
+          {/* Mobile menu button */}
           <button
             ref={buttonRef}
             type="button"
@@ -99,13 +164,20 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpenedOn(open ? null : pathname)}
+            onClick={() =>
+              setOpenedOn(open ? null : pathname)
+            }
           >
-            {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
+            {open ? (
+              <X aria-hidden="true" className="size-5" />
+            ) : (
+              <Menu aria-hidden="true" className="size-5" />
+            )}
           </button>
         </Container>
       </div>
 
+      {/* Mobile navigation */}
       {open && (
         <nav
           id="mobile-menu"
@@ -114,19 +186,35 @@ export function SiteHeader() {
         >
           <Container>
             <ul>
-              {navigation.map((item, i) => (
-                <li key={item.href} className="border-b border-line">
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    onClick={() => setOpenedOn(null)}
-                    className={cn("flex min-h-16 items-center justify-between text-xl", isActive(item.href) ? "text-blue" : "text-fg")}
+              {navigation.map((item, index) => {
+                const active = isActive(item.href);
+
+                return (
+                  <li
+                    key={item.href}
+                    className="border-b border-line"
                   >
-                    {item.label}
-                    <span aria-hidden className="font-mono text-xs text-muted">0{i + 1}</span>
-                  </Link>
-                </li>
-              ))}
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpenedOn(null)}
+                      className={cn(
+                        "flex min-h-16 items-center justify-between text-xl",
+                        active ? "text-blue" : "text-fg"
+                      )}
+                    >
+                      {item.label}
+
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-xs text-muted"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </Container>
         </nav>
