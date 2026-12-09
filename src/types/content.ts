@@ -2,6 +2,13 @@ export type ProjectStatus = "Existing" | "In Progress" | "Experiment" | "Planned
 
 export type CapabilityLevel = "Working With" | "Studying" | "Exploring";
 
+/**
+ * How far NoL has actually taken a field:
+ * Exploring: being studied. Experimenting: being tested.
+ * Building: being developed. Applied: used in a real project.
+ */
+export type Maturity = "Exploring" | "Experimenting" | "Building" | "Applied";
+
 export type ServiceState =
   | "Currently Learning"
   | "In Development"
@@ -15,10 +22,18 @@ export interface SocialLink {
   url: string;
 }
 
+export interface Pillar {
+  slug: string;
+  number: number;
+  title: string;
+  summary: string;
+  items: string[];
+}
+
 export interface Domain {
   slug: string;
   name: string;
-  level: CapabilityLevel;
+  level: CapabilityLevel | Maturity;
   summary: string;
   topics: string[];
 }
