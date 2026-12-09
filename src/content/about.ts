@@ -1,7 +1,7 @@
 
 /**
  * NoL — Future Technology Studio
- * About, philosophy, vision and working principles.
+ * About, philosophy, vision, services and working principles.
  *
  * Keep every statement accurate and grounded in actual work.
  */
@@ -10,22 +10,23 @@ export const about = {
   philosophy: [
     "Explore tomorrow's technologies with curiosity, discipline and critical thinking.",
     "Understand the foundations before relying on advanced abstractions.",
-    "Build useful solutions today while preparing for the technologies of tomorrow.",
+    "Build useful digital solutions today while preparing for the technologies of tomorrow.",
     "Let real projects, working code and documented experiments speak louder than claims.",
   ],
 
   journey:
-    "NoL is an independent technology initiative shaped by continuous learning, experimentation and practical development. Its exploration includes quantum computing, artificial intelligence, cryptography and emerging systems. Alongside this exploration, NoL develops websites, digital platforms and practical software projects. Every stage of progress is presented honestly: what is being explored is not presented as expertise, and what is being developed is not presented as finished.",
+    "NoL is an independent technology studio combining future technology exploration with practical digital development and services. Its exploration focuses on quantum computing, artificial intelligence, cryptography and emerging systems. Alongside this, NoL works on website development, landing pages, website customization, digital platforms and technical integration. The goal is to connect long-term technological exploration with practical solutions for businesses, creators and digital projects. Every stage of progress is presented honestly: what is being explored is not presented as expertise, and what is being developed is not presented as finished.",
 
   vision:
-    "To grow into an independent technology studio that explores advanced and emerging technologies with depth, while transforming knowledge and practical experience into meaningful digital products, platforms and solutions.",
+    "To grow into an independent technology studio that explores advanced and emerging technologies with depth, while building meaningful digital products, developing practical solutions and providing reliable technology services.",
 
   mission: [
     "Explore quantum computing, advanced computing, artificial intelligence and cryptography through continuous study and experimentation.",
-    "Develop practical websites, software and digital platforms that address real-world needs.",
+    "Develop websites, landing pages, software and digital platforms that address practical needs.",
+    "Provide digital services including website development, customization, maintenance and technical integration.",
     "Connect technological exploration with responsible and useful engineering practices.",
     "Document experiments, development processes, challenges and lessons learned.",
-    "Provide digital services and technical collaboration within proven capabilities.",
+    "Build long-term collaborations through transparent communication and responsible delivery.",
   ],
 
   approach: [
@@ -48,7 +49,7 @@ export const about = {
   ],
 
   bridge:
-    "The future and the present should not exist in separate worlds. Exploring quantum computing, AI and emerging systems creates new perspectives on technology, while building practical digital products develops the engineering discipline needed to turn ideas into useful applications. NoL brings these two directions together through continuous exploration and hands-on development.",
+    "The future and the present should not exist in separate worlds. Exploring quantum computing, AI and emerging systems creates new perspectives on technology, while developing websites, digital platforms and software strengthens the engineering discipline needed to turn ideas into useful applications. NoL brings these two directions together: exploring what comes next while building practical digital solutions for today's needs.",
 
   principles: [
     {
@@ -60,12 +61,16 @@ export const about = {
       text: "Technical credibility should come from demonstrable work, documented results and transparent limitations.",
     },
     {
-      title: "Continuous Learning",
-      text: "Treat research, experimentation, mistakes and technical documentation as part of the development process.",
+      title: "Practical Value",
+      text: "Build digital solutions and services around real needs, usability and measurable project goals.",
     },
     {
       title: "Responsible Engineering",
       text: "Consider security, privacy, reliability and long-term maintainability in every practical implementation.",
+    },
+    {
+      title: "Continuous Learning",
+      text: "Treat research, experimentation, mistakes and technical documentation as part of the development process.",
     },
     {
       title: "Long-Term Thinking",
