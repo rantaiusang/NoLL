@@ -1,18 +1,30 @@
 import type { CapabilityLevel, ProjectStatus, ServiceState } from "@/types/content";
 import { cn } from "@/lib/utils";
 
-type Label = ProjectStatus | CapabilityLevel | ServiceState | "To be confirmed" | "Published" | "Planned";
+type Label =
+  | ProjectStatus
+  | CapabilityLevel
+  | ServiceState
+  | "Experimenting"
+  | "Building"
+  | "Applied"
+  | "To be confirmed"
+  | "Published"
+  | "Planned";
 
 const tone: Record<Label, string> = {
   Existing: "text-ok",
   Available: "text-ok",
   Published: "text-ok",
+  Applied: "text-ok",
   "Working With": "text-ok",
   "In Progress": "text-blue",
   "In Development": "text-blue",
+  Building: "text-blue",
   Studying: "text-blue",
   "Currently Learning": "text-blue",
   Experiment: "text-warn",
+  Experimenting: "text-warn",
   Researching: "text-cyan",
   Exploring: "text-cyan",
   Planned: "text-secondary",
