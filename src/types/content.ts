@@ -1,14 +1,43 @@
-export type ProjectStatus = "Existing" | "In Progress" | "Experiment" | "Planned";
-
-export type CapabilityLevel = "Working With" | "Studying" | "Exploring";
 
 /**
- * How far NoL has actually taken a field:
- * Exploring: being studied. Experimenting: being tested.
- * Building: being developed. Applied: used in a real project.
+ * NoL — Shared Content Types
+ *
+ * Central type definitions for projects, technology domains,
+ * research documentation, services and development roadmaps.
  */
-export type Maturity = "Exploring" | "Experimenting" | "Building" | "Applied";
 
+/* ─────────────────────────────────────────
+   Project and capability states
+───────────────────────────────────────── */
+
+export type ProjectStatus =
+  | "Existing"
+  | "In Progress"
+  | "Experiment"
+  | "Planned";
+
+export type CapabilityLevel =
+  | "Working With"
+  | "Studying"
+  | "Exploring";
+
+/**
+ * Describes the actual implementation maturity of a technology.
+ *
+ * Exploring: studying concepts and foundations.
+ * Experimenting: testing ideas through technical experiments.
+ * Building: actively developing an implementation.
+ * Applied: used in an actual project.
+ */
+export type Maturity =
+  | "Exploring"
+  | "Experimenting"
+  | "Building"
+  | "Applied";
+
+/**
+ * Current delivery readiness of a NoL service.
+ */
 export type ServiceState =
   | "Currently Learning"
   | "In Development"
@@ -16,11 +45,19 @@ export type ServiceState =
   | "Available"
   | "Coming Later";
 
+/* ─────────────────────────────────────────
+   Public identity
+───────────────────────────────────────── */
+
 export interface SocialLink {
   label: string;
-  /** Full https:// address. Leave empty until the profile exists. */
+  /** Full public HTTP(S) address. Empty until available. */
   url: string;
 }
+
+/* ─────────────────────────────────────────
+   Technology domains
+───────────────────────────────────────── */
 
 export interface Pillar {
   slug: string;
@@ -38,37 +75,70 @@ export interface Domain {
   topics: string[];
 }
 
+/* ─────────────────────────────────────────
+   Projects
+───────────────────────────────────────── */
+
 export interface Project {
   slug: string;
   name: string;
-  /** null means the status has not been confirmed yet. */
+
+  /** Null means the project status is not confirmed. */
   status: ProjectStatus | null;
+
   summary: string;
-  /** Long description paragraphs. Leave empty until you have written them. */
+
+  /** Description paragraphs. Keep empty until written. */
   description: string[];
+
   areas: string[];
   stack: string[];
-  /** Full https:// address, or empty. */
+
+  /** Public HTTP(S) URL, or empty when unavailable. */
   liveUrl: string;
+
+  /** Public repository URL, or empty when unavailable. */
   repoUrl: string;
+
   featured: boolean;
 }
 
-export type NoteBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "code"; code: string };
+/* ─────────────────────────────────────────
+   Research and technical notes
+───────────────────────────────────────── */
 
-export type NoteKind = "Technical Note" | "Research Article" | "Learning Documentation";
+export type NoteBlock =
+  | {
+      type: "paragraph";
+      text: string;
+    }
+  | {
+      type: "heading";
+      text: string;
+    }
+  | {
+      type: "list";
+      items: string[];
+    }
+  | {
+      type: "code";
+      code: string;
+    };
+
+export type NoteKind =
+  | "Technical Note"
+  | "Research Article"
+  | "Learning Documentation";
 
 export interface Note {
   slug: string;
   title: string;
   kind: NoteKind;
   topic: string;
-  /** YYYY-MM-DD */
+
+  /** Publication date in YYYY-MM-DD format. */
   date: string;
+
   summary: string;
   body: NoteBlock[];
 }
@@ -78,21 +148,41 @@ export interface ResearchPlan {
   question: string;
 }
 
-export type LogKind = "Focus" | "Experiment" | "Progress" | "Milestone" | "Challenge" | "Lesson" | "Direction";
+/* ─────────────────────────────────────────
+   Learning documentation
+───────────────────────────────────────── */
+
+export type LogKind =
+  | "Focus"
+  | "Experiment"
+  | "Progress"
+  | "Milestone"
+  | "Challenge"
+  | "Lesson"
+  | "Direction";
 
 export interface LogEntry {
-  /** YYYY-MM-DD */
+  /** Entry date in YYYY-MM-DD format. */
   date: string;
+
   kind: LogKind;
   title: string;
   body: string;
 }
+
+/* ─────────────────────────────────────────
+   Technology roadmap
+───────────────────────────────────────── */
 
 export interface RoadmapStage {
   number: number;
   title: string;
   items: string[];
 }
+
+/* ─────────────────────────────────────────
+   Digital services
+───────────────────────────────────────── */
 
 export interface Service {
   name: string;
