@@ -1,35 +1,71 @@
+
 import type { RoadmapStage } from "@/types/content";
 
-/** EDIT ME: set currentStage to the stage you are working in (1 to 4). */
+/**
+ * NoL — Technology Roadmap
+ *
+ * The roadmap describes development priorities,
+ * not completed qualifications or guaranteed outcomes.
+ *
+ * Set currentStage to the stage currently receiving
+ * the most attention (1 to 4).
+ */
 export const currentStage = 1;
 
 export const roadmap: RoadmapStage[] = [
   {
     number: 1,
-    title: "Foundation",
-    items: ["Computer science", "Programming", "Mathematics", "Algorithms", "Software engineering", "Web development", "Linux and Git"],
+    title: "Foundations",
+    items: [
+      "Computer science fundamentals",
+      "Programming and problem solving",
+      "Mathematics for computing",
+      "Algorithms and data structures",
+      "Software engineering principles",
+      "Web development with TypeScript",
+      "Linux, Git and development workflows",
+      "Quantum computing fundamentals",
+    ],
   },
   {
     number: 2,
-    title: "Engineering",
-    items: ["Backend development", "Databases", "Cloud systems", "Networking", "Web3", "Cybersecurity", "Applied cryptography"],
+    title: "Technical Engineering",
+    items: [
+      "Frontend and backend development",
+      "Database design and management",
+      "Networking fundamentals",
+      "Cloud platforms and deployment",
+      "API development and integration",
+      "Web3 and blockchain development",
+      "Cybersecurity fundamentals",
+      "Applied cryptography",
+    ],
   },
   {
     number: 3,
-    title: "Research",
-    items: ["Quantum computing fundamentals", "Number theory", "Lattice-based cryptography", "Post-Quantum Cryptography", "ML-KEM", "ML-DSA", "Security experiments"],
+    title: "Advanced Technology Exploration",
+    items: [
+      "Quantum algorithms and quantum information",
+      "Linear algebra and number theory",
+      "Quantum computing simulations",
+      "Lattice-based cryptography",
+      "Post-Quantum Cryptography",
+      "ML-KEM and ML-DSA",
+      "Technical experiments and documentation",
+      "Security and performance evaluation",
+    ],
   },
   {
     number: 4,
-    title: "Independent Technology Business",
+    title: "Independent Technology Studio",
     items: [
-      "Professional technology services",
-      "Research-based solutions",
-      "Software products",
-      "Security engineering",
-      "Web3 solutions",
-      "Post-quantum readiness and migration support, when qualified",
-      "Independent technology ventures",
+      "Developing reliable digital products",
+      "Providing professional website and platform services",
+      "Building software and technology solutions",
+      "Developing practical Web3 applications",
+      "Publishing technical research and experiments",
+      "Exploring applied quantum and post-quantum technologies",
+      "Building collaborations and independent technology ventures",
     ],
   },
 ];
