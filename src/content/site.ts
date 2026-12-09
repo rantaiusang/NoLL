@@ -1,31 +1,43 @@
+
 import type { SocialLink } from "@/types/content";
 
 /**
- * EDIT ME: your identity and contact details.
- * Empty strings show an honest "not published yet" state on the site.
+ * NoL — Future Technology Studio
+ * Main website identity and public contact information.
  */
+
 export const site = {
   brand: "NoL",
-  category: "Independent Personal Technology Brand",
-  position: "Independent Technology Builder",
-  tagline: "Building digital systems for the next computing era.",
+
+  category: "Future Technology Studio",
+
+  position: "Quantum & Emerging Technology | Digital Engineering",
+
+  tagline: "Exploring Tomorrow. Building Today.",
+
   description:
-    "NoL is an independent technology brand documenting real work and learning across software, security, cryptography, quantum computing and AI.",
+    "NoL is an independent technology studio exploring quantum computing, artificial intelligence, and emerging technologies while developing practical digital products and platforms.",
+
   introduction:
-    "NoL is where I build, study and document. It is an early-stage, independent effort to develop real engineering capability in public, one project and one note at a time.",
+    "We explore the technologies shaping tomorrow and build practical digital solutions for today. From quantum computing and emerging systems to digital engineering and platform development, NoL connects technological exploration with real-world applications.",
 
-  /** Your public name, for example "Your Name". */
+  /** Public identity. Leave empty if you prefer to use the NoL brand only. */
   publicName: "",
-  /** Short biography. Each string is one paragraph. */
-  biography: [] as string[],
-  /** Public contact email. */
-  email: "",
-  /** Only used if NEXT_PUBLIC_SITE_URL is not set. Example: "https://example.com" */
-  domain: "",
 
+  /** Add a biography when the public profile is ready. */
+  biography: [] as string[],
+
+  /** Public contact email. */
+  email: "nol.kontak@gmail.com",
+
+  /** Main website URL. */
+  domain: "https://noldevzer.vercel.app",
+
+  /** Only add social profiles that are active and publicly accessible. */
   socials: [
-    { label: "GitHub", url: "" },
-    { label: "LinkedIn", url: "" },
-    { label: "X", url: "" },
+    {
+      label: "GitHub",
+      url: "https://github.com/rantaiusang",
+    },
   ] as SocialLink[],
 };
