@@ -1,6 +1,20 @@
+
 import type { ReactNode } from "react";
 
-/** Re-mounts on every navigation, giving each page a short entrance. */
-export default function Template({ children }: { children: ReactNode }) {
-  return <div className="page-enter">{children}</div>;
+/**
+ * Page transition wrapper.
+ *
+ * Re-mounts during navigation so each page
+ * receives a fresh entrance animation.
+ */
+export default function Template({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  return (
+    <div className="page-enter">
+      {children}
+    </div>
+  );
 }
